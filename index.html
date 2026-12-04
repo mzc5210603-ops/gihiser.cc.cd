@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONICLAB · 声音实验室</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d2b3e'/><path d='M6 16h4l3-8 4 16 3-8h6' stroke='%232dd4bf' stroke-width='2.5' fill='none'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lab">
+  <header class="top"><div class="name"><span class="wave">≈</span> SONICLAB</div><div class="tag">声音实验室 · WEB AUDIO</div></header>
+  <div class="scope"><canvas id="scope"></canvas><div class="scope-label" id="scopeLabel">READY</div></div>
+  <div class="rack">
+    <div class="module">
+      <div class="mhead">01 · 音调发生器</div>
+      <div class="mbody">
+        <label>波形</label><select id="oscType"><option value="sine">正弦 Sine</option><option value="square">方波 Square</option><option value="sawtooth">锯齿 Saw</option><option value="triangle">三角 Triangle</option></select>
+        <label>频率 <b id="freqVal">440</b> Hz</label><input type="range" id="freq" min="80" max="2000" value="440">
+        <div class="btns"><button class="play" id="oscPlay">▶ 播放</button><button class="stop" id="oscStop">■ 停止</button></div>
+      </div>
+    </div>
+    <div class="module">
+      <div class="mhead">02 · 节拍器</div>
+      <div class="mbody">
+        <label>速度 <b id="bpmVal">120</b> BPM</label><input type="range" id="bpm" min="40" max="240" value="120">
+        <label>拍数</label><select id="beats"><option>4</option><option>3</option><option>6</option><option>8</option></select>
+        <div class="btns"><button class="play" id="beatPlay">▶ 开始</button><button class="stop" id="beatStop">■ 停止</button></div>
+      </div>
+    </div>
+    <div class="module">
+      <div class="mhead">03 · 噪音生成</div>
+      <div class="mbody">
+        <label>类型</label><select id="noiseType"><option value="white">白噪音</option><option value="pink">粉噪音</option><option value="brown">棕噪音</option></select>
+        <label>音量 <b id="noiseVolVal">30</b>%</label><input type="range" id="noiseVol" min="0" max="100" value="30">
+        <div class="btns"><button class="play" id="noisePlay">▶ 播放</button><button class="stop" id="noiseStop">■ 停止</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
